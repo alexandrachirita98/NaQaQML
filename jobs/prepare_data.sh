@@ -18,7 +18,7 @@ echo "node=$(hostname) job=$SLURM_JOB_ID"
 df -h "$HOME" | tail -1          # quota canary: how full were you at start
 
 python scripts/prepare_data.py \
-  --datasets dermamnist breastmnist \
+  --datasets dermamnist breastmnist retinamnist \
   --fractions 0.10 0.25 0.50 1.00 \
   --seeds 0 1 2 3 4 \
   --out data/

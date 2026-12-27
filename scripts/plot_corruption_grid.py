@@ -16,11 +16,28 @@ def main() -> None:
     ap.add_argument('--out', type=Path, default=Path('corruption_grid.png'))
     args = ap.parse_args()
 
+    src = args.root / f'{args.dataset}.npz'
+    if not src.exists():
+        have = sorted(q.stem for q in args.root.glob('*.npz'))
+        # INFO carries the real class name; deriving it from the flag gets
+        # OCTMNIST wrong.
+        from medmnist import INFO
+        cls = INFO.get(args.dataset, {}).get('python_class')
+        hint = (
+            f"  python -c \"import medmnist; medmnist.{cls}("
+            f"split='train', root='{args.root}', download=True)\""
+            if cls else f'  unknown dataset {args.dataset!r}; see medmnist.INFO'
+        )
+        raise SystemExit(
+            f'{src} not found. Downloaded datasets: {have or "none"}.\n'
+            f'Fetch it on fep (compute nodes have no internet) with:\n{hint}'
+        )
+
     import matplotlib
     matplotlib.use('Agg')          # no display on a compute node
     import matplotlib.pyplot as plt
 
-    npz = np.load(args.root / f'{args.dataset}.npz')
+    npz = np.load(src)
     raw = npz['test_images'][args.image].astype(np.float32) / 255.0
     if raw.ndim == 2:
         raw = raw[:, :, None]

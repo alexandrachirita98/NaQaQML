@@ -125,7 +125,7 @@ def test_class_weights_are_uniform_on_a_balanced_split():
 SUBSETS = Path('data/processed/subsets')
 
 
-@pytest.mark.parametrize('dataset', ['dermamnist', 'breastmnist'])
+@pytest.mark.parametrize('dataset', ['dermamnist', 'breastmnist', 'retinamnist'])
 def test_written_subsets_are_nested(dataset):
     paths = [SUBSETS / f'{dataset}_frac{int(f * 100):03d}_seed0.json' for f in FRACTIONS]
     missing = [p.name for p in paths if not p.exists()]

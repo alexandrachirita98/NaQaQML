@@ -18,8 +18,9 @@ def load_split(flag: str, split: str, root: Path):
     return npz[f'{split}_images'], npz[f'{split}_labels']
 
 class DATASETS(Enum):
-    DERMAMNIST = 'dermamnist'
-    BREASTMNIST = 'breastmnist'
+    DERMAMNIST = 'dermamnist'      # RGB, 7-class, imbalanced -- primary
+    BREASTMNIST = 'breastmnist'    # grayscale, binary -- small-data regime, go/no-go gate
+    RETINAMNIST = 'retinamnist'    # RGB, 5-grade ordinal -- see note in docs/dataset-preparation.md
 
 def main() -> None:
     ap = argparse.ArgumentParser()
