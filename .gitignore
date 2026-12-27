@@ -1,0 +1,112 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datasets, checkpoints and run outputs
+# data/ is downloaded and regenerated on each machine; never rsync it between
+# laptop and cluster.
+data/
+checkpoints/
+runs/
+outputs/
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+
+# Experiment tracking stores
+# Working stores only. results/ is the durable layer and IS committed.
+wandb/
+mlruns/
+mlartifacts/
+.mlflow/
+lightning_logs/
+tensorboard/
+events.out.tfevents.*
+
+# SLURM job output
+# jobs/*.sh are committed; only their stdout/stderr is ignored.
+logs/
+*.out
+*.err
+slurm-*.out
+
+# Figures are regenerated from the committed CSVs.
+# Copies worth keeping belong under results/, not the repo root.
+/corruption_grid.png
+/*.png
+
+# Local environment overrides
+.env
+*.local.yaml
+*.local.yml
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz
+*.toc
+
+# Claude Code
+CLAUDE.md
+.claude/
+.mcp.json
+
+# Planning docs, notebooks and brainstorming
+# Working notes, not deliverables. Nothing here is imported by src/ or tests/,
+# so ignoring it cannot break a run -- but it also means none of it reaches the
+# cluster via clone. Keep a backup off this laptop.
+docs/
+notebooks/
+notes/
+brainstorm/
+scratch/
+drafts/
+TODO.md
+NOTES.md
+SCRATCH.md
+*.scratch.md
+*.draft.md
+
+# results/ is the durable, committed layer: exported CSVs, summary JSON and
+# generated figures. Re-included so the broad *.out / *.npz / *.png / logs/
+# rules above cannot swallow cited numbers. Keep this block last -- git applies
+# last-match-wins, so any rule added below would override it.
+!results/
+!results/**
