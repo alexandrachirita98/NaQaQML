@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from enum import Enum
 
 import numpy as np
 from medmnist import INFO
@@ -16,18 +17,13 @@ def load_split(flag: str, split: str, root: Path):
     npz = np.load(root / f'{flag}.npz')
     return npz[f'{split}_images'], npz[f'{split}_labels']
 
-class DATASETS:
+class DATASETS(Enum):
     DERMAMNIST = 'dermamnist'
     BREASTMNIST = 'breastmnist'
-    OCTMNIST = 'octmnist'
-    PATHMNIST = 'pathmnist'
-    PNEUMONIAMNIST = 'pneumoniamnist'
-    RETINAMNIST = 'retinamnist'
-    TISSUEMNIST = 'tissuemnist'
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument('--datasets', nargs='+', default=[DATASETS.DERMAMNIST, DATASETS.BREASTMNIST])
+    ap.add_argument('--datasets', nargs='+', default=[d.value for d in DATASETS])
     ap.add_argument('--fractions', nargs='+', type=float, default=[0.10, 0.25, 0.50, 1.00])
     ap.add_argument('--seeds', nargs='+', type=int, default=[0, 1, 2, 3, 4])
     ap.add_argument('--out', type=Path, default=Path('data'))
