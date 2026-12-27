@@ -20,7 +20,7 @@ def load_split(flag: str, split: str, root: Path):
 class DATASETS(Enum):
     DERMAMNIST = 'dermamnist'      # RGB, 7-class, imbalanced -- primary
     BREASTMNIST = 'breastmnist'    # grayscale, binary -- small-data regime, go/no-go gate
-    RETINAMNIST = 'retinamnist'    # RGB, 5-grade ordinal -- see note in docs/dataset-preparation.md
+    RETINAMNIST = 'retinamnist'    # RGB, 5-grade ordinal (grades are ordered, not nominal)
 
 def main() -> None:
     ap = argparse.ArgumentParser()

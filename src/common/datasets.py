@@ -63,7 +63,9 @@ class MedMNISTArray(Dataset):
             return clean, label
 
         # Training-time corruption: random type and severity per image, from the
-        # SEEN subset only. Test-time corruption is the frozen set in §7.5.
+        # SEEN subset only, so UNSEEN stays held out for the generalization
+        # claim. Test-time corruption is the frozen set written by
+        # scripts/prepare_data.py, not this path.
         rng = np.random.default_rng([self.seed, real])
         name = self.train_corruptions[rng.integers(len(self.train_corruptions))]
         severity = int(rng.integers(1, 6))
