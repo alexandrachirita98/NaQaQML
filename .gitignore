@@ -60,6 +60,8 @@ slurm-*.out
 # Copies worth keeping belong under results/, not the repo root.
 /corruption_grid.png
 /*.png
+# Also ignore PNGs in subdirectories; results/ is re-included at the bottom.
+*.png
 
 # Local environment overrides
 .env
