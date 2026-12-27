@@ -56,7 +56,6 @@ def main() -> None:
                 ax.set_title('clean' if s == 0 else f's{s}', fontsize=9)
             if s == 0:
                 ax.set_ylabel(name, fontsize=7, rotation=0, ha='right', va='center')
-    fig.suptitle(f'{args.dataset} test[{args.image}] - frozen severities', fontsize=10)
     fig.tight_layout()
     fig.savefig(args.out, dpi=150, bbox_inches='tight')
     print('wrote', args.out)
