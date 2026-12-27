@@ -7,12 +7,12 @@
 #SBATCH --output=logs/%x-%j.out
 
 set -euo pipefail
-PROJ=$HOME
+PROJ=/export/projects/grai/
 
 # This is the single most common batch-script bug.
-source $PROJ/envs/hqcnn/bin/activate
+source $PROJ/venv/bin/activate
 
-cd $PROJ/code/dissertation
+cd $PROJ/NaQaQML
 
 echo "node=$(hostname) job=$SLURM_JOB_ID"
 df -h "$HOME" | tail -1          # quota canary: how full were you at start
