@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import numpy as np
 import pytest
 import torch
@@ -110,3 +113,25 @@ def test_paired_mode_adds_a_view_without_disturbing_the_clean_one(arrays):
 def test_class_weights_are_uniform_on_a_balanced_split():
     w = class_weights(np.arange(70) % 7, 7)
     assert torch.allclose(w, torch.ones(7), atol=1e-6)
+
+
+# --- prepared artefacts on disk ---
+#
+# The tests above check stratified_subset() against synthetic labels. This one
+# checks what scripts/prepare_data.py actually wrote, which is a different
+# failure: a wrong filename format, a fraction/seed mismatch, or a stale file
+# left over from an earlier run would all pass the in-memory tests.
+
+SUBSETS = Path('data/processed/subsets')
+
+
+@pytest.mark.parametrize('dataset', ['dermamnist', 'breastmnist'])
+def test_written_subsets_are_nested(dataset):
+    paths = [SUBSETS / f'{dataset}_frac{int(f * 100):03d}_seed0.json' for f in FRACTIONS]
+    missing = [p.name for p in paths if not p.exists()]
+    if missing:
+        pytest.skip(f'prepare_data.py has not run: missing {missing}')
+
+    sets = [set(json.loads(p.read_text())) for p in paths]
+    for small, big, frac in zip(sets, sets[1:], FRACTIONS[1:]):
+        assert small < big, f'{dataset}: subsets not nested at frac={frac}'
