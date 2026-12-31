@@ -125,6 +125,17 @@ def _pixel_perturb(img: np.ndarray, p: float, rng: np.random.Generator) -> np.nd
 # Read-only views of the registry, for callers that enumerate corruptions.
 SEVERITIES: Dict[str, Tuple[float, ...]] = dict(_SEVERITIES)
 CORRUPTIONS = tuple(_SEVERITIES)
+# The functions themselves, for callers that need a severity this registry does
+# not define -- comparing against another benchmark's constants, say. Callers
+# take on what corrupt() does for them: copy the image (several corruptions
+# write in place), seed the generator, and clip to [0, 1] afterwards.
+FUNCTIONS: Dict[str, CorruptionFn] = dict(_REGISTRY)
+
+
+def generator(name: str, severity: int, seed: int = 0, index: int = 0) -> np.random.Generator:
+    """The generator corrupt() would use, so a caller running FUNCTIONS directly
+    can reproduce its exact noise realisation."""
+    return np.random.default_rng(_seed(seed, name, severity, index))
 
 
 def corrupt(
